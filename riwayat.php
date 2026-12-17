@@ -33,3 +33,26 @@ if ($tgl_mulai !== "" && $tgl_selesai !== "") {
     } else {
         $pesan_db = mysqli_error($koneksi);
     }
+    } else {
+    $sql = "SELECT t.id_transaksi, t.tanggal_sewa, t.nama_penyewa, t.no_hp_penyewa, t.total,
+                   u.nama_lengkap AS nama_petugas,
+                   COUNT(d.id_detail) AS jumlah_item
+            FROM transaksi t
+            JOIN users u ON t.id_user = u.id
+            LEFT JOIN detail_transaksi d ON t.id_transaksi = d.id_transaksi
+            GROUP BY t.id_transaksi, t.tanggal_sewa, t.nama_penyewa, t.no_hp_penyewa, t.total, u.nama_lengkap
+            ORDER BY t.id_transaksi DESC";
+    $hasil = mysqli_query($koneksi, $sql);
+    if ($hasil) {
+        while ($baris = mysqli_fetch_assoc($hasil)) {
+            $daftar_transaksi[] = $baris;
+            $total_omzet += (int) $baris["total"];
+        }
+        mysqli_free_result($hasil);
+    } else {
+        $pesan_db = mysqli_error($koneksi);
+    }
+}
+
+mysqli_close($koneksi);
+?>
