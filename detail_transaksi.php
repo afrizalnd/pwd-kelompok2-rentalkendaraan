@@ -57,7 +57,7 @@ mysqli_close($koneksi);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Transaksi | RentalKu</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <?php require_once "navbar.php"; ?>
@@ -149,6 +149,6 @@ mysqli_close($koneksi);
     <footer class="no-print">
         <p>&copy; 2026 RentalKu - Project Kelompok Pemrograman Web Dasar</p>
     </footer>
-    <script src="js/script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
