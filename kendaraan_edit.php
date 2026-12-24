@@ -37,6 +37,76 @@ $jenis          = $data["jenis"];
 $harga_per_hari = (string) $data["harga_per_hari"];
 $stok           = $data["stok"];
 
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $plat_nomor     = isset($_POST["plat_nomor"]) ? trim($_POST["plat_nomor"]) : "";
+    $nama_kendaraan = isset($_POST["nama_kendaraan"]) ? trim($_POST["nama_kendaraan"]) : "";
+    $jenis          = isset($_POST["jenis"]) ? trim($_POST["jenis"]) : "";
+    $harga_per_hari = isset($_POST["harga_per_hari"]) ? trim($_POST["harga_per_hari"]) : "";
+    $stok           = isset($_POST["stok"]) ? trim($_POST["stok"]) : "";
+
+    $daftar_jenis = ["Mobil", "Motor"];
+    $daftar_stok  = ["Tersedia", "Tidak Tersedia"];
+
+    if (empty($plat_nomor)) {
+        $errors[] = "Plat nomor tidak boleh kosong.";
+    } elseif (strlen($plat_nomor) > 20) {
+        $errors[] = "Plat nomor maksimal 20 karakter.";
+    }
+
+    if (empty($nama_kendaraan)) {
+        $errors[] = "Nama kendaraan tidak boleh kosong.";
+    } elseif (strlen($nama_kendaraan) > 100) {
+        $errors[] = "Nama kendaraan maksimal 100 karakter.";
+    }
+
+    if (empty($jenis) || !in_array($jenis, $daftar_jenis, true)) {
+        $errors[] = "Jenis kendaraan wajib dipilih (Mobil atau Motor).";
+    }
+
+    if ($harga_per_hari === "" || !ctype_digit($harga_per_hari) || (int) $harga_per_hari <= 0) {
+        $errors[] = "Harga per hari wajib diisi angka lebih dari 0.";
+    }
+
+    if (empty($stok) || !in_array($stok, $daftar_stok, true)) {
+        $errors[] = "Status stok wajib dipilih (Tersedia atau Tidak Tersedia).";
+    }
+
+    if (empty($errors)) {
+        $sql_cek  = "SELECT id_kendaraan FROM kendaraan WHERE plat_nomor = ? AND id_kendaraan != ?";
+        $stmt_cek = mysqli_prepare($koneksi, $sql_cek);
+        mysqli_stmt_bind_param($stmt_cek, "si", $plat_nomor, $id_kendaraan);
+        mysqli_stmt_execute($stmt_cek);
+        $res_cek  = mysqli_stmt_get_result($stmt_cek);
+        $duplikat = mysqli_num_rows($res_cek) > 0;
+        mysqli_stmt_close($stmt_cek);
+
+        if ($duplikat) {
+            $errors[] = "Plat nomor tersebut sudah digunakan kendaraan lain.";
+        } else {
+            $harga_int = (int) $harga_per_hari;
+
+            $sql_upd  = "UPDATE kendaraan
+                         SET plat_nomor = ?, nama_kendaraan = ?, jenis = ?, harga_per_hari = ?, stok = ?
+                         WHERE id_kendaraan = ?";
+            $stmt_upd = mysqli_prepare($koneksi, $sql_upd);
+            if ($stmt_upd) {
+                mysqli_stmt_bind_param($stmt_upd, "sssisi", $plat_nomor, $nama_kendaraan, $jenis, $harga_int, $stok, $id_kendaraan);
+                if (mysqli_stmt_execute($stmt_upd)) {
+                    mysqli_stmt_close($stmt_upd);
+                    mysqli_close($koneksi);
+                    header("Location: kendaraan.php?status=diubah");
+                    exit;
+                } else {
+                    $errors[] = "Gagal memperbarui data: " . mysqli_stmt_error($stmt_upd);
+                }
+                mysqli_stmt_close($stmt_upd);
+            } else {
+                $errors[] = "Gagal menyiapkan query: " . mysqli_error($koneksi);
+            }
+        }
+    }
+}
+
 mysqli_close($koneksi);
 ?>
 <!DOCTYPE html>
