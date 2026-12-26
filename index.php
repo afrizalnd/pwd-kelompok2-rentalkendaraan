@@ -109,6 +109,6 @@ mysqli_close($koneksi);
     <footer>
         <p>&copy; 2026 RentalKu - Project Kelompok Pemrograman Web Dasar (D3 Teknik Informatika PNC)</p>
     </footer>
-    <script src="js/script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
