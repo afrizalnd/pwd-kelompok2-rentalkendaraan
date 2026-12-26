@@ -1,3 +1,6 @@
+/* =========================================================
+   BAGIAN UMUM, AUTH, DASHBOARD, KELOLA AKUN (Afrizal)
+   ========================================================= */
 * {
     margin: 0;
     padding: 0;
@@ -30,7 +33,8 @@ body {
 
 .menu {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 18px;
     list-style: none;
 }
 
@@ -38,7 +42,7 @@ body {
     color: #ffffff;
     text-decoration: none;
     font-weight: bold;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .menu a:hover {
@@ -49,7 +53,7 @@ body {
 .user-box {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     font-size: 14px;
 }
 
@@ -109,11 +113,16 @@ h1, h2 {
     font-size: 14px;
 }
 
+/* Grid Dashboard Ringkasan */
 .grid-ringkasan {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     margin-bottom: 24px;
+}
+
+.grid-ringkasan-2 {
+    grid-template-columns: repeat(2, 1fr);
 }
 
 .card-stat {
@@ -134,6 +143,12 @@ h1, h2 {
     font-size: 26px;
     font-weight: bold;
     color: #1f3864;
+    margin-bottom: 4px;
+}
+
+.keterangan-stat {
+    font-size: 13px;
+    color: #666666;
     margin-bottom: 10px;
 }
 
@@ -148,6 +163,7 @@ h1, h2 {
     text-decoration: underline;
 }
 
+/* Halaman Login */
 .halaman-login {
     display: flex;
     justify-content: center;
@@ -158,7 +174,7 @@ h1, h2 {
 
 .kotak-login {
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
     background-color: #ffffff;
     border: 1px solid #d5dce6;
     border-radius: 10px;
@@ -175,12 +191,47 @@ h1, h2 {
 }
 
 .catatan-login {
-    margin-top: 16px;
+    margin-top: 18px;
+    padding: 12px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
     text-align: center;
     font-size: 13px;
-    color: #555555;
+    color: #444444;
 }
 
+/* Badge Role & Status Stok */
+.badge-role,
+.badge-stok {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-owner {
+    background-color: #ffd966;
+    color: #1f3864;
+}
+
+.badge-admin {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-tersedia {
+    background-color: #e6f4ea;
+    color: #1b5e20;
+}
+
+.badge-kosong {
+    background-color: #fdecea;
+    color: #8e1c13;
+}
+
+/* Alert Notifikasi */
 .alert {
     padding: 12px 14px;
     border-radius: 6px;
@@ -205,6 +256,13 @@ h1, h2 {
     color: #8e1c13;
 }
 
+.alert-info {
+    background-color: #eef3fb;
+    border-left: 5px solid #2e5597;
+    color: #1f3864;
+}
+
+/* Tombol & Formulir Umum */
 .btn {
     display: inline-block;
     padding: 10px 18px;
@@ -276,9 +334,17 @@ textarea {
     font-family: inherit;
 }
 
-input[readonly] {
+input[readonly],
+select:disabled {
     background-color: #f1f5f9;
-    color: #333333;
+    color: #555555;
+    cursor: not-allowed;
+}
+
+.teks-redup {
+    font-size: 13px;
+    color: #666666;
+    font-style: italic;
 }
 
 footer {
