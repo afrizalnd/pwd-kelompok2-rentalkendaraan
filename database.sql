@@ -6,6 +6,7 @@ CREATE TABLE users (
     username VARCHAR(50) UNIQUE,
     password VARCHAR(255),
     nama_lengkap VARCHAR(100),
+    role VARCHAR(20),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
