@@ -1,12 +1,49 @@
 <?php
-session_start();
-if (!isset($_SESSION["nama_lengkap"])) {
-    header("Location: login.php");
-    exit;
-}
+require_once "auth.php";
+require_once "koneksi.php";
+
+$is_owner = ($_SESSION["role"] === "owner");
 
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
 $cari = isset($_GET["cari"]) ? trim($_GET["cari"]) : "";
+
+$daftar_kendaraan = [];
+$pesan_db         = "";
+
+if ($cari !== "") {
+    $kata_like = "%" . $cari . "%";
+    $sql  = "SELECT id_kendaraan, plat_nomor, nama_kendaraan, jenis, harga_per_hari, stok
+             FROM kendaraan
+             WHERE nama_kendaraan LIKE ? OR plat_nomor LIKE ? OR jenis LIKE ?
+             ORDER BY id_kendaraan DESC";
+    $stmt = mysqli_prepare($koneksi, $sql);
+    if ($stmt) {
+        mysqli_stmt_bind_param($stmt, "sss", $kata_like, $kata_like, $kata_like);
+        mysqli_stmt_execute($stmt);
+        $hasil = mysqli_stmt_get_result($stmt);
+        while ($baris = mysqli_fetch_assoc($hasil)) {
+            $daftar_kendaraan[] = $baris;
+        }
+        mysqli_stmt_close($stmt);
+    } else {
+        $pesan_db = mysqli_error($koneksi);
+    }
+} else {
+    $sql   = "SELECT id_kendaraan, plat_nomor, nama_kendaraan, jenis, harga_per_hari, stok
+              FROM kendaraan
+              ORDER BY id_kendaraan DESC";
+    $hasil = mysqli_query($koneksi, $sql);
+    if ($hasil) {
+        while ($baris = mysqli_fetch_assoc($hasil)) {
+            $daftar_kendaraan[] = $baris;
+        }
+        mysqli_free_result($hasil);
+    } else {
+        $pesan_db = mysqli_error($koneksi);
+    }
+}
+
+mysqli_close($koneksi);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -25,13 +62,19 @@ $cari = isset($_GET["cari"]) ? trim($_GET["cari"]) : "";
         <section class="card">
             <div class="kepala-seksi">
                 <h1>Data Master Kendaraan</h1>
-                <a href="kendaraan_tambah.php" class="btn btn-utama">+ Tambah Kendaraan</a>
+                <?php if ($is_owner) { ?>
+                    <a href="kendaraan_tambah.php" class="btn btn-utama">+ Tambah Kendaraan</a>
+                <?php } ?>
             </div>
 
             <?php if ($status === "ditambah") { ?>
                 <p class="alert alert-sukses">Data kendaraan berhasil ditambahkan.</p>
             <?php } elseif ($status === "diubah") { ?>
                 <p class="alert alert-sukses">Data kendaraan berhasil diperbarui.</p>
+                
+            <?php } elseif ($status === "stok_diubah") { ?>
+                <p class="alert alert-sukses">Status stok kendaraan berhasil diperbarui.</p>
+                
             <?php } elseif ($status === "terhapus") { ?>
                 <p class="alert alert-sukses">Data kendaraan berhasil dihapus.</p>
             <?php } elseif ($status === "gagal_relasi") { ?>
@@ -81,16 +124,26 @@ $cari = isset($_GET["cari"]) ? trim($_GET["cari"]) : "";
                                     <td><?php echo htmlspecialchars($k["nama_kendaraan"]); ?></td>
                                     <td><?php echo htmlspecialchars($k["jenis"]); ?></td>
                                     <td>Rp <?php echo number_format((int) $k["harga_per_hari"], 0, ",", "."); ?></td>
-                                    <td><?php echo htmlspecialchars($k["stok"]); ?></td>
+                                    
+                                    <td>
+                                        <span class="badge-stok <?php echo ($k['stok'] === 'Tersedia') ? 'badge-tersedia' : 'badge-kosong'; ?>">
+                                            <?php echo htmlspecialchars($k["stok"]); ?>
+                                        </span>
+                                    </td>
+                                    
                                     <td class="kolom-aksi">
-                                        <a href="kendaraan_edit.php?id=<?php echo (int) $k["id_kendaraan"]; ?>"
-                                            class="btn-kecil btn-edit">Ubah</a>
-                                        <form class="form-inline" action="kendaraan_hapus.php" method="post"
-                                            onsubmit="return confirm('Yakin ingin menghapus data kendaraan ini?');">
-                                            <input type="hidden" name="id_kendaraan"
-                                                value="<?php echo (int) $k["id_kendaraan"]; ?>">
-                                            <button type="submit" class="btn-kecil btn-hapus">Hapus</button>
-                                        </form>
+                                        <?php if ($is_owner) { ?>
+                                            <a href="kendaraan_edit.php?id=<?php echo (int) $k["id_kendaraan"]; ?>"
+                                                class="btn-kecil btn-edit">Ubah</a>
+                                            <form class="form-inline" action="kendaraan_hapus.php" method="post"
+                                                onsubmit="return confirm('Yakin ingin menghapus data kendaraan ini?');">
+                                                <input type="hidden" name="id_kendaraan"
+                                                    value="<?php echo (int) $k["id_kendaraan"]; ?>">
+                                                <button type="submit" class="btn-kecil btn-hapus">Hapus</button>
+                                            </form>
+                                        <?php } else { ?>
+                                            <a href="kendaraan_edit.php?id=<?php echo (int) $k["id_kendaraan"]; ?>" class="btn-kecil btn-edit">Ubah Stok</a>
+                                        <?php } ?>
                                     </td>
                                 </tr>
                             <?php } ?>
