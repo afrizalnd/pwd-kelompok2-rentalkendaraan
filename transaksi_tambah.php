@@ -25,7 +25,7 @@ $tanggal_hari_ini = date("Y-m-d");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Input Transaksi Sewa | RentalKu</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css>
 </head>
 <body>
     <?php require_once "navbar.php"; ?>
@@ -79,3 +79,52 @@ $tanggal_hari_ini = date("Y-m-d");
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
+                            <tbody id="tbody-item">
+                                <tr class="baris-item">
+                                    <td>
+                                        <select name="id_kendaraan[]" class="pilih-kendaraan">
+                                            <option value="" data-harga="0">-- Pilih Kendaraan --</option>
+                                            <?php foreach ($daftar_kendaraan as $k) { ?>
+                                                <option value="<?php echo (int) $k["id_kendaraan"]; ?>" data-harga="<?php echo (int) $k["harga_per_hari"]; ?>">
+                                                    <?php echo htmlspecialchars($k["nama_kendaraan"] . " (" . $k["plat_nomor"] . ") - " . $k["stok"]); ?>
+                                                </option>
+                                            <?php } ?>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="tampil-harga" value="Rp 0" readonly>
+                                    </td>
+                                    <td>
+                                        <input type="number" name="jumlah[]" class="input-jumlah" min="1" value="1">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="tampil-subtotal" value="Rp 0" readonly>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn-kecil btn-hapus btn-hapus-baris">Hapus</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="kotak-total">
+                        <span>Total Biaya Sewa:</span>
+                        <strong id="tampil-total">Rp 0</strong>
+                    </div>
+
+                    <div class="grup-tombol">
+                        <button type="submit" class="btn btn-utama">Simpan Transaksi</button>
+                        <a href="riwayat.php" class="btn btn-sekunder">Lihat Riwayat</a>
+                    </div>
+                </form>
+            <?php } ?>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 RentalKu - Project Kelompok Pemrograman Web Dasar</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
