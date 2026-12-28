@@ -41,3 +41,41 @@ $tanggal_hari_ini = date("Y-m-d");
                 <p class="alert alert-gagal">Belum ada kendaraan dengan stok tersedia. Silakan tambah data kendaraan terlebih dahulu.</p>
                 <a href="kendaraan_tambah.php" class="btn btn-utama">+ Tambah Kendaraan</a>
             <?php } else { ?>
+            <form id="form-transaksi" action="transaksi_proses.php" method="post">
+                    <div class="grid-2-kolom">
+                        <div class="form-grup">
+                            <label for="tanggal_sewa">Tanggal Sewa</label>
+                            <input type="date" id="tanggal_sewa" name="tanggal_sewa" value="<?php echo $tanggal_hari_ini; ?>">
+                        </div>
+                        <div class="form-grup">
+                            <label for="nama_penyewa">Nama Penyewa</label>
+                            <input type="text" id="nama_penyewa" name="nama_penyewa" maxlength="100" placeholder="Contoh: Budi Santoso">
+                        </div>
+                        <div class="form-grup">
+                            <label for="no_hp_penyewa">Nomor HP Penyewa</label>
+                            <input type="text" id="no_hp_penyewa" name="no_hp_penyewa" maxlength="20" placeholder="Contoh: 081234567890">
+                        </div>
+                        <div class="form-grup">
+                            <label>Petugas Pencatat</label>
+                            <input type="text" value="<?php echo htmlspecialchars($_SESSION["nama_lengkap"]); ?>" readonly>
+                        </div>
+                    </div>
+
+                    <hr class="pemisah">
+
+                    <div class="kepala-seksi">
+                        <h2>Rincian Kendaraan Disewa</h2>
+                        <button type="button" id="btn-tambah-baris" class="btn btn-sekunder">+ Tambah Baris Kendaraan</button>
+                    </div>
+
+                    <div class="tabel-responsif">
+                        <table id="tabel-item">
+                            <thead>
+                                <tr>
+                                    <th>Pilih Kendaraan</th>
+                                    <th>Harga / Hari</th>
+                                    <th>Lama Sewa (Hari)</th>
+                                    <th>Subtotal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
