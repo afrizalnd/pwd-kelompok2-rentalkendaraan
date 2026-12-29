@@ -1,5 +1,6 @@
 <?php
 require_once "auth.php";
+wajib_owner();
 
 $plat_nomor     = "";
 $nama_kendaraan = "";
