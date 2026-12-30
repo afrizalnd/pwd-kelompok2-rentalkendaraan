@@ -49,3 +49,41 @@ if (formUser) {
         }
     });
 }
+
+// dzakwan
+
+const formKendaraan = document.getElementById("form-kendaraan");
+if (formKendaraan) {
+    formKendaraan.addEventListener("submit", function (event) {
+        const elPlat  = document.getElementById("plat_nomor");
+        const elNama  = document.getElementById("nama_kendaraan");
+        const elJenis = document.getElementById("jenis");
+        const elHarga = document.getElementById("harga_per_hari");
+        const stok    = document.getElementById("stok").value.trim();
+
+        if (!elPlat.readOnly) {
+            const plat  = elPlat.value.trim();
+            const nama  = elNama.value.trim();
+            const jenis = elJenis.value;
+            const harga = elHarga.value.trim();
+
+            if (plat === "" || nama === "" || jenis === "") {
+                event.preventDefault();
+                tampilkanPesanError("Plat nomor, nama kendaraan, dan jenis wajib diisi!");
+                return;
+            }
+
+            if (harga === "" || Number(harga) <= 0) {
+                event.preventDefault();
+                tampilkanPesanError("Harga sewa per hari harus lebih dari 0!");
+                return;
+            }
+        }
+
+        if (stok === "") {
+            event.preventDefault();
+            tampilkanPesanError("Status stok wajib dipilih!");
+            return;
+        }
+    });
+}

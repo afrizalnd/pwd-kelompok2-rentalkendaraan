@@ -1,5 +1,6 @@
 <?php
 require_once "auth.php";
+wajib_owner();
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: kendaraan.php");
