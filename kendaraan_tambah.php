@@ -157,5 +157,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <footer>
         <p>&copy; 2026 RentalKu - Project Kelompok Pemrograman Web Dasar</p>
     </footer>
+    <script src="script.js"></script>
 </body>
 </html>
