@@ -87,3 +87,78 @@ if (formKendaraan) {
         }
     });
 }
+
+
+//update user
+const formEditUser = document.getElementById("form-edit-user");
+if (formEditUser) {
+    formEditUser.addEventListener("submit", function (event) {
+        const elUsername   = document.getElementById("username");
+        const elNama       = document.getElementById("nama_lengkap");
+        const username     = elUsername.value.trim();
+        const nama         = elNama.value.trim();
+        const usernameAwal = elUsername.getAttribute("data-awal");
+        const namaAwal     = elNama.getAttribute("data-awal");
+        const passwordLama = document.getElementById("password_lama").value;
+        const passwordBaru = document.getElementById("password_baru").value;
+
+        const ubahProfil   = (username !== usernameAwal || nama !== namaAwal);
+        const ubahPassword = (passwordLama !== "" || passwordBaru !== "");
+
+        if (username === "" || nama === "") {
+            event.preventDefault();
+            tampilkanPesanError("Username dan nama lengkap wajib diisi!");
+            return;
+        }
+        if (username.indexOf(" ") !== -1) {
+            event.preventDefault();
+            tampilkanPesanError("Username tidak boleh mengandung spasi!");
+            return;
+        }
+        if (username.length > 50) {
+            event.preventDefault();
+            tampilkanPesanError("Username maksimal 50 karakter!");
+            return;
+        }
+        if (nama.length > 100) {
+            event.preventDefault();
+            tampilkanPesanError("Nama lengkap maksimal 100 karakter!");
+            return;
+        }
+
+        if (ubahPassword) {
+            if (passwordLama === "" || passwordBaru === "") {
+                event.preventDefault();
+                tampilkanPesanError("Password lama dan password baru wajib diisi jika ingin mengganti password!");
+                return;
+            }
+            if (passwordBaru.length < 6) {
+                event.preventDefault();
+                tampilkanPesanError("Password baru minimal 6 karakter!");
+                return;
+            }
+            if (passwordBaru === passwordLama) {
+                event.preventDefault();
+                tampilkanPesanError("Password baru tidak boleh sama dengan password lama!");
+                return;
+            }
+        }
+
+        if (!ubahProfil && !ubahPassword) {
+            event.preventDefault();
+            tampilkanPesanError("Tidak ada perubahan data yang dilakukan.");
+            return;
+        }
+
+        let pesanKonfirmasi = "Apakah Anda yakin ingin menyimpan perubahan data akun ini?";
+        if (ubahProfil && ubahPassword) {
+            pesanKonfirmasi = "Apakah Anda yakin ingin menyimpan perubahan profil dan password akun ini?";
+        } else if (ubahPassword) {
+            pesanKonfirmasi = "Apakah Anda yakin ingin mengubah password akun ini?";
+        }
+
+        if (!confirm(pesanKonfirmasi)) {
+            event.preventDefault();
+        }
+    });
+}
