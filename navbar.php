@@ -1,3 +1,6 @@
+<?php
+$is_owner = ($_SESSION["role"] === "owner");
+?>
 <header class="navbar no-print">
     <div class="logo">RentalKu</div>
     <nav>
