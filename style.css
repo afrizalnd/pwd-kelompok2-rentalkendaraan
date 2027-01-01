@@ -439,3 +439,18 @@ tbody tr:nth-child(even) {
 .btn-hapus:hover {
     background-color: #962d22;
 }
+
+/* tambahan update user */
+.pemisah {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid #d5dce6;
+}
+
+.kolom-aksi .btn-kecil + .teks-redup {
+    margin-left: 6px;
+}
+
+.kolom-aksi .btn-kecil + .form-inline {
+    margin-left: 4px;
+}
