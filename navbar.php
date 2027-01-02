@@ -1,4 +1,10 @@
 <?php
+// Cegah akses langsung ke navbar.php lewat URL browser
+if (session_status() === PHP_SESSION_NONE || !isset($_SESSION["user_id"]) || !isset($_SESSION["role"])) {
+    header("Location: login.php?status=harus_login");
+    exit;
+}
+
 $is_owner = ($_SESSION["role"] === "owner");
 ?>
 <header class="navbar no-print">
@@ -17,8 +23,9 @@ $is_owner = ($_SESSION["role"] === "owner");
     <div class="user-box">
         <span>
             Halo, <strong><?php echo htmlspecialchars($_SESSION["nama_lengkap"]); ?></strong>
-             <span class="badge-role <?php echo $is_owner ? 'badge-owner' : 'badge-admin'; ?>">
+            <span class="badge-role <?php echo $is_owner ? 'badge-owner' : 'badge-admin'; ?>">
                 <?php echo $is_owner ? "Owner" : "Admin"; ?>
+            </span>
         </span>
         <form class="form-inline" action="logout.php" method="post">
             <button type="submit" class="btn-logout">Logout</button>
