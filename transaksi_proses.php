@@ -97,3 +97,67 @@ if (empty($errors)) {
     } else {
         $pesan_db = mysqli_error($koneksi);
     }
+
+    // Simpan ke transaksi, detail_transaksi, lalu ubah stok menjadi Tidak Tersedia
+    if (empty($errors) && $pesan_db === "" && count($item_valid) > 0) {
+        $id_user = (int) $_SESSION["user_id"];
+
+        $sql_trx  = "INSERT INTO transaksi (tanggal_sewa, nama_penyewa, no_hp_penyewa, id_user, total)
+                     VALUES (?, ?, ?, ?, ?)";
+        $stmt_trx = mysqli_prepare($koneksi, $sql_trx);
+
+        if ($stmt_trx) {
+            mysqli_stmt_bind_param($stmt_trx, "sssii", $tanggal_sewa, $nama_penyewa, $no_hp_penyewa, $id_user, $total);
+            if (mysqli_stmt_execute($stmt_trx)) {
+                $id_transaksi_baru = mysqli_insert_id($koneksi);
+                mysqli_stmt_close($stmt_trx);
+
+                $sql_det   = "INSERT INTO detail_transaksi (id_transaksi, id_kendaraan, harga_per_hari, jumlah, subtotal)
+                              VALUES (?, ?, ?, ?, ?)";
+                $stmt_det  = mysqli_prepare($koneksi, $sql_det);
+
+                $sql_stok  = "UPDATE kendaraan SET stok = 'Tidak Tersedia' WHERE id_kendaraan = ?";
+                $stmt_stok = mysqli_prepare($koneksi, $sql_stok);
+
+                $semua_detail_ok = true;
+                if ($stmt_det && $stmt_stok) {
+                    foreach ($item_valid as $it) {
+                        $id_k_det    = $it["id_kendaraan"];
+                        $harga_det   = $it["harga_per_hari"];
+                        $jumlah_det  = $it["jumlah"];
+                        $subtotal_dt = $it["subtotal"];
+
+                        mysqli_stmt_bind_param($stmt_det, "iiiii", $id_transaksi_baru, $id_k_det, $harga_det, $jumlah_det, $subtotal_dt);
+                        if (!mysqli_stmt_execute($stmt_det)) {
+                            $semua_detail_ok = false;
+                            $pesan_db = mysqli_stmt_error($stmt_det);
+                            break;
+                        }
+
+                        mysqli_stmt_bind_param($stmt_stok, "i", $id_k_det);
+                        mysqli_stmt_execute($stmt_stok);
+                    }
+                    mysqli_stmt_close($stmt_det);
+                    mysqli_stmt_close($stmt_stok);
+                } else {
+                    $semua_detail_ok = false;
+                    $pesan_db = mysqli_error($koneksi);
+                }
+
+                if ($semua_detail_ok) {
+                    mysqli_close($koneksi);
+                    header("Location: detail_transaksi.php?id=" . $id_transaksi_baru . "&status=sukses");
+                    exit;
+                }
+            } else {
+                $pesan_db = mysqli_stmt_error($stmt_trx);
+                mysqli_stmt_close($stmt_trx);
+            }
+        } else {
+            $pesan_db = mysqli_error($koneksi);
+        }
+    }
+
+    mysqli_close($koneksi);
+}
+?>
