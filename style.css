@@ -440,17 +440,91 @@ tbody tr:nth-child(even) {
     background-color: #962d22;
 }
 
-/* tambahan update user */
+.grid-2-kolom {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
 .pemisah {
-    margin: 20px 0;
-    border: 0;
+    border: none;
     border-top: 1px solid #d5dce6;
+    margin: 20px 0;
 }
 
-.kolom-aksi .btn-kecil + .teks-redup {
-    margin-left: 6px;
+.kotak-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+    padding: 14px 18px;
+    background-color: #eef3fb;
+    border-radius: 6px;
+    font-size: 18px;
+    color: #1f3864;
 }
 
-.kolom-aksi .btn-kecil + .form-inline {
-    margin-left: 4px;
+.form-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 18px;
+    background-color: #f8fafc;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+.filter-item label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.filter-aksi {
+    display: flex;
+    gap: 8px;
+}
+
+.tabel-info {
+    width: auto;
+    margin-bottom: 20px;
+}
+
+.tabel-info th,
+.tabel-info td {
+    border: none;
+    padding: 5px 14px 5px 0;
+    background: none;
+    color: #222222;
+}
+
+/* Responsive Media Query */
+@media (max-width: 768px) {
+    .grid-ringkasan,
+    .grid-ringkasan-2,
+    .grid-2-kolom {
+        grid-template-columns: 1fr;
+    }
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Mode Cetak Struk */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background-color: #ffffff;
+    }
+    .card {
+        border: none;
+        padding: 0;
+    }
 }
