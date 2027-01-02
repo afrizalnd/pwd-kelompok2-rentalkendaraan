@@ -161,3 +161,40 @@ if (empty($errors)) {
     mysqli_close($koneksi);
 }
 ?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gagal Menyimpan Transaksi | RentalKu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <?php require_once "navbar.php"; ?>
+
+    <main class="container">
+        <section class="card form-container">
+            <?php if (!empty($errors)) { ?>
+                <h1>Data Transaksi Tidak Valid</h1>
+                <div class="alert alert-gagal">
+                    <p>Transaksi belum dapat disimpan. Perbaiki kesalahan berikut:</p>
+                    <ul>
+                        <?php foreach ($errors as $e) { ?>
+                            <li><?php echo htmlspecialchars($e); ?></li>
+                        <?php } ?>
+                    </ul>
+                </div>
+            <?php } else { ?>
+                <h1>Transaksi Gagal Disimpan</h1>
+                <p class="alert alert-gagal">Terjadi kesalahan database: <?php echo htmlspecialchars($pesan_db); ?></p>
+            <?php } ?>
+            <p><a href="javascript:history.back()" class="btn btn-sekunder">&laquo; Kembali dan Perbaiki Data</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 RentalKu - Project Kelompok Pemrograman Web Dasar</p>
+    </footer>
+</body>
+</html>
