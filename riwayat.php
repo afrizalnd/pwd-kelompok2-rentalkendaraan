@@ -76,23 +76,25 @@ mysqli_close($koneksi);
                 <a href="transaksi_tambah.php" class="btn btn-utama">+ Transaksi Baru</a>
             </div>
 
-            <!-- Filter Berdasarkan Tanggal -->
-            <form action="riwayat.php" method="get" class="form-filter">
-                <div class="filter-item">
-                    <label for="tgl_mulai">Dari Tanggal</label>
-                    <input type="date" id="tgl_mulai" name="tgl_mulai" value="<?php echo htmlspecialchars($tgl_mulai); ?>">
-                </div>
-                <div class="filter-item">
-                    <label for="tgl_selesai">Sampai Tanggal</label>
-                    <input type="date" id="tgl_selesai" name="tgl_selesai" value="<?php echo htmlspecialchars($tgl_selesai); ?>">
-                </div>
-                <div class="filter-aksi">
-                    <button type="submit" class="btn btn-utama">Filter</button>
-                    <?php if ($tgl_mulai !== "" || $tgl_selesai !== "") { ?>
-                        <a href="riwayat.php" class="btn btn-sekunder">Reset</a>
-                    <?php } ?>
-                </div>
-            </form>
+           <?php if ($is_owner) { ?>
+                <!-- Filter Laporan Berdasarkan Tanggal (Khusus Owner) -->
+                <form action="riwayat.php" method="get" class="form-filter">
+                    <div class="filter-item">
+                        <label for="tgl_mulai">Dari Tanggal</label>
+                        <input type="date" id="tgl_mulai" name="tgl_mulai" value="<?php echo htmlspecialchars($tgl_mulai); ?>">
+                    </div>
+                    <div class="filter-item">
+                        <label for="tgl_selesai">Sampai Tanggal</label>
+                        <input type="date" id="tgl_selesai" name="tgl_selesai" value="<?php echo htmlspecialchars($tgl_selesai); ?>">
+                    </div>
+                    <div class="filter-aksi">
+                        <button type="submit" class="btn btn-utama">Filter</button>
+                        <?php if ($tgl_mulai !== "" || $tgl_selesai !== "") { ?>
+                            <a href="riwayat.php" class="btn btn-sekunder">Reset</a>
+                        <?php } ?>
+                    </div>
+                </form>
+            <?php } ?>
 
             <?php if ($pesan_db !== "") { ?>
                 <p class="alert alert-gagal">Gagal membaca riwayat: <?php echo htmlspecialchars($pesan_db); ?></p>
@@ -100,10 +102,13 @@ mysqli_close($koneksi);
                 <p>Belum ada data transaksi pada rentang tersebut.</p>
             <?php } else { ?>
                 <p class="info-jumlah">
-                    Jumlah transaksi: <strong><?php echo count($daftar_transaksi); ?></strong> |
-                    Total Pendapatan: <strong>Rp <?php echo number_format($total_omzet, 0, ",", "."); ?></strong>
+                    Jumlah transaksi: <strong><?php echo count($daftar_transaksi); ?></strong>
+                    <?php if ($is_owner) { ?>
+                        | Total Pendapatan: <strong>Rp <?php echo number_format($total_omzet, 0, ",", "."); ?></strong>
+                    <?php } ?>
                 </p>
                 <div class="tabel-responsif">
+
                     <table>
                         <thead>
                             <tr>
