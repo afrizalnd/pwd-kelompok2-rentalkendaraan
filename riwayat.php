@@ -1,16 +1,17 @@
 <?php
-// riwayat.php - Menampilkan riwayat transaksi menggunakan JOIN + filter tanggal
+// riwayat.php - Menampilkan riwayat transaksi (JOIN); filter tanggal & total pendapatan khusus Owner
 require_once "auth.php";
 require_once "koneksi.php";
 
-$tgl_mulai   = isset($_GET["tgl_mulai"]) ? trim($_GET["tgl_mulai"]) : "";
-$tgl_selesai = isset($_GET["tgl_selesai"]) ? trim($_GET["tgl_selesai"]) : "";
+$is_owner    = ($_SESSION["role"] === "owner");
+$tgl_mulai   = ($is_owner && isset($_GET["tgl_mulai"])) ? trim($_GET["tgl_mulai"]) : "";
+$tgl_selesai = ($is_owner && isset($_GET["tgl_selesai"])) ? trim($_GET["tgl_selesai"]) : "";
 
 $daftar_transaksi = [];
 $total_omzet      = 0;
 $pesan_db         = "";
 
-if ($tgl_mulai !== "" && $tgl_selesai !== "") {
+if ($is_owner && $tgl_mulai !== "" && $tgl_selesai !== "") {
     $sql = "SELECT t.id_transaksi, t.tanggal_sewa, t.nama_penyewa, t.no_hp_penyewa, t.total,
                    u.nama_lengkap AS nama_petugas,
                    COUNT(d.id_detail) AS jumlah_item
@@ -33,7 +34,7 @@ if ($tgl_mulai !== "" && $tgl_selesai !== "") {
     } else {
         $pesan_db = mysqli_error($koneksi);
     }
-    } else {
+} else {
     $sql = "SELECT t.id_transaksi, t.tanggal_sewa, t.nama_penyewa, t.no_hp_penyewa, t.total,
                    u.nama_lengkap AS nama_petugas,
                    COUNT(d.id_detail) AS jumlah_item
@@ -103,6 +104,7 @@ mysqli_close($koneksi);
                     Total Pendapatan: <strong>Rp <?php echo number_format($total_omzet, 0, ",", "."); ?></strong>
                 </p>
                 <div class="tabel-responsif">
+
                     <table>
                         <thead>
                             <tr>
