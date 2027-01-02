@@ -35,11 +35,11 @@ Indy Ayu Ramadhani 250302112 (Anggota)
 
 ## 4. Pembagian Tugas Anggota & Branch GitHub
 
-**Afrizal Nur Ditya** (PM) `fitur-auth-dashboard`  `database/database.sql`, `koneksi.php`, `auth.php`, `buat_user.php`, `login.php`, `proses_login.php`, `logout.php`, `navbar.php`, `index.php`, , `user_tambah.php`, `user_hapus.php`, `css/style.css` (umum), `js/script.js` (umum), `README.md`  Setup repo & collaborator, perancangan database + role, login/logout/session, pembatasan akses `wajib_owner()`, dashboard, kelola akun, review & merge PR. 
+**Afrizal Nur Ditya** (PM) `fitur-auth-dashboard`  `database/database.sql`, `koneksi.php`, `auth.php`, `buat_user.php`, `login.php`, `proses_login.php`, `logout.php`, `navbar.php`, `index.php`, , `user_tambah.php`, `user_hapus.php`, `style.css` (umum), `js/script.js` (umum), `README.md`  Setup repo & collaborator, perancangan database + role, login/logout/session, pembatasan akses `wajib_owner()`, dashboard, kelola akun, review & merge PR. 
 
-**Dzakwan Rafi Prayoga Pratama**  `fitur-crud-kendaraan`  `kendaraan.php`, `kendaraan_tambah.php`, `kendaraan_edit.php`, `kendaraan_hapus.php`,`users.php`,`css/style.css` (kendaraan), `js/script.js` (validasi kendaraan)  CRUD data master kendaraan (tampil, pencarian, tambah, ubah dengan pembatasan stok untuk Admin, hapus via POST + konfirmasi). 
+**Dzakwan Rafi Prayoga Pratama**  `fitur-crud-kendaraan`  `kendaraan.php`, `kendaraan_tambah.php`, `kendaraan_edit.php`, `kendaraan_hapus.php`,`users.php`,`style.css` (kendaraan), `js/script.js` (validasi kendaraan)  CRUD data master kendaraan (tampil, pencarian, tambah, ubah dengan pembatasan stok untuk Admin, hapus via POST + konfirmasi). 
 
-**Indy Ayu Ramadhani** `fitur-transaksi-riwayat` `transaksi_tambah.php`, `transaksi_proses.php`, `riwayat.php`, `detail_transaksi.php`, `css/style.css` (transaksi), `js/script.js` (multi-item & cetak)  Input transaksi multi-item hitung otomatis, ubah status stok otomatis, riwayat `JOIN` + filter tanggal khusus Owner, detail transaksi, dan cetak struk. 
+**Indy Ayu Ramadhani** `fitur-transaksi-riwayat` `transaksi_tambah.php`, `transaksi_proses.php`, `riwayat.php`, `detail_transaksi.php`, `style.css` (transaksi), `js/script.js` (multi-item & cetak)  Input transaksi multi-item hitung otomatis, ubah status stok otomatis, riwayat `JOIN` + filter tanggal khusus Owner, detail transaksi, dan cetak struk. 
 
 ---
 
