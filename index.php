@@ -95,15 +95,7 @@ mysqli_close($koneksi);
                 <?php } ?>
             </div>
         </section>
-
-        <section class="card">
-            <h2>Ringkasan Hak Akses Anda</h2>
-            <?php if ($is_owner) { ?>
-                <p>Anda login sebagai <strong>Owner</strong> dan memiliki akses penuh: mengelola seluruh data armada (tambah, ubah, hapus), melihat total pendapatan dan filter laporan tanggal, mencatat transaksi, serta mengelola akun Admin/Owner.</p>
-            <?php } else { ?>
-                <p>Anda login sebagai <strong>Admin</strong> dengan akses operasional: melihat dan mencari kendaraan, mengubah status stok (Tersedia/Tidak Tersedia saat kendaraan kembali), mencatat transaksi sewa, serta melihat riwayat dan mencetak struk.</p>
-            <?php } ?>
-        </section>
+        
     </main>
 
     <footer>
